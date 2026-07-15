@@ -1,0 +1,21 @@
+from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy import create_engine
+
+DATABASE_URL = "mysql+pymysql://root:123456@localhost:3306/student_db"
+
+engine = create_engine(DATABASE_URL)
+
+localSession = sessionmaker(
+    autocommit = False,
+    autoflush = False,
+    bind = engine
+)
+
+Base = declarative_base()
+
+def get_db():
+    db = localSession()
+    try:
+        yield db
+    finally:
+        db.close()
